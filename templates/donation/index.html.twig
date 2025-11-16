@@ -1,0 +1,121 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Faire un don{% endblock %}
+
+{% block body %}
+
+<style>
+    .don-container {
+        max-width: 600px;
+        margin: auto;
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .don-title {
+        text-align: center;
+        font-size: 2em;
+        font-weight: bold;
+        color: #ff6f61;
+        margin-bottom: 25px;
+    }
+
+    .don-field {
+        margin-bottom: 18px;
+    }
+
+    .don-field label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+        color: #444;
+    }
+
+    .don-input {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+    }
+
+    .don-checkbox {
+        margin-top: 8px;
+    }
+
+    .don-btn {
+        width: 100%;
+        background: #ff6f61;
+        color: white;
+        border: none;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 1.1em;
+        cursor: pointer;
+        margin-top: 15px;
+        transition: 0.2s;
+    }
+
+    .don-btn:hover {
+        background: #ff4e3e;
+    }
+
+    .simulate-btn {
+        margin-top: 10px;
+        background: #555;
+    }
+
+    .simulate-btn:hover {
+        background: #333;
+    }
+
+</style>
+
+<div class="don-container">
+
+    <h1 class="don-title">Faire un don</h1>
+
+    <form method="POST" id="donationForm">
+
+        <div class="don-field">
+            <label>Montant (€)</label>
+            <input type="number" step="0.01" name="amount" class="don-input" placeholder="Ex : 5.00" required>
+        </div>
+
+        <div class="don-field">
+            <label>Motif (facultatif)</label>
+            <input type="text" name="reason" class="don-input" placeholder="Ex : Soutenir le projet">
+        </div>
+
+        <div class="don-field">
+            <label class="don-checkbox">
+                <input type="checkbox" name="isPublic" value="1">
+                Rendre mon don public
+            </label>
+        </div>
+
+        <button class="don-btn">Valider</button>
+
+        <!-- Bouton de simulation -->
+        <button type="button" class="don-btn simulate-btn" onclick="simulateDonation()">
+            Simuler un don
+        </button>
+    </form>
+
+</div>
+
+<script>
+    function simulateDonation() {
+        document.querySelector('input[name="amount"]').value = (Math.random() * (20 - 1) + 1).toFixed(2);
+        document.querySelector('input[name="reason"]').value = "Simulation automatique";
+
+        let publicCheckbox = document.querySelector('input[name="isPublic"]');
+        publicCheckbox.checked = Math.random() > 0.5;
+
+        alert('Les champs ont été remplis automatiquement ✔');
+    }
+</script>
+
+{% endblock %}

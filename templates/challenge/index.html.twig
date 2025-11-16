@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Défis du jour{% endblock %}
+
+{% block body %}
+
+<style>
+    /* Container général */
+    .challenge-container {
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+    }
+
+    .challenge-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 2.2em;
+        font-weight: bold;
+        color: #ff6f61;
+    }
+
+    /* Liste des cartes */
+    .challenge-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    /* Carte */
+    .challenge-card {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-left: 6px solid #ff6f61;
+    }
+
+    .challenge-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .challenge-name {
+        font-size: 1.4em;
+        margin-bottom: 8px;
+        color: #444;
+        font-weight: bold;
+    }
+
+    .challenge-description {
+        font-size: 0.95em;
+        color: #666;
+        line-height: 1.4em;
+    }
+
+    /* Message vide */
+    .fallback-title {
+        margin-top: 30px;
+        margin-bottom: 10px;
+        font-weight: bold;
+        font-size: 1.6em;
+        color: #ff6f61;
+        text-align: center;
+    }
+
+</style>
+
+<div class="challenge-container">
+
+    <h1 class="challenge-title">Liste des défis</h1>
+
+    {% if challenges is defined and challenges is not empty %}
+
+        <div class="challenge-list">
+            {% for challenge in challenges %}
+                <div class="challenge-card">
+                    <div class="challenge-name">{{ challenge.Name }}</div>
+                    <div class="challenge-description">{{ challenge.Description }}</div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+
+        <h2 class="fallback-title">Aucun défi pour le moment…</h2>
+
+        <p style="text-align:center; color:#777;">
+            Voici quelques exemples pour vous inspirer :
+        </p>
+
+        <div class="challenge-list">
+            <div class="challenge-card">
+                <div class="challenge-name">Sourire à un inconnu</div>
+                <div class="challenge-description">Offrez un sourire à une personne rencontrée aujourd’hui.</div>
+            </div>
+
+            <div class="challenge-card">
+                <div class="challenge-name">Aider quelqu'un</div>
+                <div class="challenge-description">Proposez votre aide à une personne qui en a besoin.</div>
+            </div>
+
+            <div class="challenge-card">
+                <div class="challenge-name">Dire merci</div>
+                <div class="challenge-description">Exprimez votre gratitude à quelqu’un de votre entourage.</div>
+            </div>
+
+            <div class="challenge-card">
+                <div class="challenge-name">Complimenter un proche</div>
+                <div class="challenge-description">Faites un compliment sincère à une personne que vous appréciez.</div>
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

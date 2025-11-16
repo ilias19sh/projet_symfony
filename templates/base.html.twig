@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Kindness App{% endblock %}</title>
+
+        <link rel="icon" href="data:image/svg+xml,
+            <svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22>
+                <text y=%221.2em%22 font-size=%2296%22>❤️</text>
+            </svg>">
+
+        {% block stylesheets %}
+            <style>
+                body {
+                    margin: 0;
+                    font-family: Arial, Helvetica, sans-serif;
+                    background: #fafafa;
+                }
+
+                header {
+                    background: #ff6f61;
+                    padding: 15px 25px;
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    color: white;
+                    position: sticky;
+                    top: 0;
+                }
+
+                header .logo {
+                    font-size: 1.4em;
+                    font-weight: bold;
+                }
+
+                nav a {
+                    color: white;
+                    text-decoration: none;
+                    margin-left: 20px;
+                    font-size: 1.1em;
+                }
+
+                nav a:hover {
+                    text-decoration: underline;
+                }
+
+                .container {
+                    max-width: 1000px;
+                    margin: 25px auto;
+                    padding: 15px;
+                }
+            </style>
+        {% endblock %}
+
+        {% block javascripts %}{% endblock %}
+    </head>
+
+    <body>
+
+    <!-- 🔥 HEADER -->
+    <header>
+        <div class="logo">
+            Kindness App
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/experience">Expériences</a>
+            <a href="/user">Profil</a>
+            <a href="/donation">Donations</a>
+        </nav>
+    </header>
+
+    <!-- 🔥 CONTENU -->
+    <div class="container">
+        {% block body %}{% endblock %}
+    </div>
+
+    </body>
+</html>
