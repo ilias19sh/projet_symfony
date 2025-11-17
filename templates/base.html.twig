@@ -68,6 +68,16 @@
             <a href="/experience">Expériences</a>
             <a href="/user">Profil</a>
             <a href="/donation">Donations</a>
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('app_admin') }}">Admin</a>
+            {% endif %}
+
+            {% if app.user %}
+                <a href="{{ path('app_logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ path('app_login') }}">Login</a>
+                <a href="{{ path('app_register') }}">Register</a>
+            {% endif %}
         </nav>
     </header>
 
