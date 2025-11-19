@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Uid\Uuid;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
@@ -11,7 +12,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 class User implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
-    #[ORM\Column(type: 'string', length: 36)]
+    #[ORM\Column(type: 'string', length: 36, unique: true)]
     private string $User_id;
 
     #[ORM\Column(length: 30)]
@@ -29,18 +30,30 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private string $Password;
 
-    #[ORM\Column(type: 'date')]
+    #[ORM\Column(type: 'datetime')]
     private \DateTimeInterface $CreationDate;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $Avatar = null;
 
-    // new roles column for Symfony security
     #[ORM\Column(type: 'json')]
     private array $roles = [];
 
-    // a non-persisted plain password used by the registration form
     private ?string $plainPassword = null;
+
+    public function __construct()
+    {
+        // Génère automatiquement un UUID v4
+        $this->User_id = Uuid::v4()->toRfc4122();
+
+        // Set la date de création
+        $this->CreationDate = new \DateTimeImmutable();
+    }
+
+    public function getUserId(): string
+    {
+        return $this->User_id;
+    }
 
     public function getUserIdentifier(): string
     {
@@ -50,7 +63,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function getRoles(): array
     {
         $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
+
         if (!in_array('ROLE_USER', $roles, true)) {
             $roles[] = 'ROLE_USER';
         }
@@ -61,7 +74,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setRoles(array $roles): self
     {
         $this->roles = $roles;
-
         return $this;
     }
 
@@ -73,7 +85,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPassword(string $password): self
     {
         $this->Password = $password;
-
         return $this;
     }
 
@@ -82,7 +93,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         $this->plainPassword = null;
     }
 
-    // getters/setters for other fields (minimal set used by forms/controllers)
     public function getEmail(): string
     {
         return $this->Email;
@@ -91,7 +101,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setEmail(string $email): self
     {
         $this->Email = $email;
-
         return $this;
     }
 
@@ -103,7 +112,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setFirstName(string $firstName): self
     {
         $this->FirstName = $firstName;
-
         return $this;
     }
 
@@ -115,7 +123,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setLastName(string $lastName): self
     {
         $this->LastName = $lastName;
-
         return $this;
     }
 
@@ -127,7 +134,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setPlainPassword(?string $plainPassword): self
     {
         $this->plainPassword = $plainPassword;
-
         return $this;
     }
 }

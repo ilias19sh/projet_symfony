@@ -13,14 +13,15 @@ security:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
+            pattern: ^/
             lazy: true
             provider: app_user_provider
 
             # form login configuration
             form_login:
-                login_path: app_login
-                check_path: app_login
-                csrf_token_generator: security.csrf.token_manager
+                enable_csrf: true
+                csrf_parameter: _csrf_token
+                csrf_token_id: authenticate
 
             logout:
                 path: app_logout
@@ -33,9 +34,12 @@ security:
     # Easy way to control access for large sections of your site
     # Note: Only the *first* access control that matches will be used
     access_control:
-        - { path: ^/admin, roles: ROLE_ADMIN }
-        # require authentication for the rest of the app
-        - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
+    access_control:
+    - { path: ^/login$, roles: PUBLIC_ACCESS }
+    - { path: ^/register$, roles: PUBLIC_ACCESS }
+    - { path: ^/admin, roles: ROLE_ADMIN }
+    - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
+
 
 when@test:
     security:

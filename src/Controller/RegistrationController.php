@@ -33,23 +33,6 @@ final class RegistrationController extends AbstractController
             $user->setFirstName($user->getFirstName());
             $user->setLastName($user->getLastName());
 
-            // set id and creation date
-            $reflection = new \ReflectionClass($user);
-            if (method_exists($user, 'getUserIdentifier')) {
-                // ensure User_id exists - use UUID v4
-                $idProp = $reflection->getProperty('User_id');
-                $idProp->setAccessible(true);
-                $idProp->setValue($user, Uuid::v4()->toRfc4122());
-            }
-
-            // set creation date if property exists
-            if ($reflection->hasProperty('CreationDate')) {
-                $prop = $reflection->getProperty('CreationDate');
-                $prop->setAccessible(true);
-                $prop->setValue($user, new \DateTime());
-            }
-
-            // persist safely with Doctrine (prevents SQL injection)
             $em->persist($user);
             $em->flush();
 
